@@ -1,0 +1,81 @@
+/* Navigation Arrows at Bottom */
+.nav-arrows {
+    position: fixed;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20rem;
+    /* Give room for indicators in between */
+    pointer-events: none;
+    z-index: 100;
+}
+
+.nav-arrow {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    pointer-events: auto;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: var(--transition-smooth);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.nav-arrow:hover {
+    background: var(--text-main);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.nav-arrow svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+}
+
+/* Flavor Indicators */
+.flavor-indicators {
+    position: fixed;
+    bottom: 3.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 1.5rem;
+    z-index: 101;
+}
+
+.indicator-dot {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: white;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: var(--transition-smooth);
+    opacity: 0.5;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.indicator-dot:hover {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.1);
+}
+
+.indicator-dot.active {
+    opacity: 1;
+    border-color: var(--text-main);
+    transform: translateY(-8px) scale(1.25);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}

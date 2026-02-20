@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PURE | Purely Refreshing Soda</title>
+    <meta name="description"
+        content="Experience the pure taste of Yuzu, Sea Salt, and Sparkling Water. 0 Sugar, Natural Extracts, Vegan.">
+    <link rel="icon" type="image/png" href="images/logo沒去背.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <img src="images/logo.png" alt="PURE" class="preloader-logo">
+            <div class="preloader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="header reveal">
+        <div class="logo">
+            <img src="images/logo.png" alt="PURE Logo">
+        </div>
+        <nav class="main-menu">
+            <a href="#" class="menu-link">Shop</a>
+            <a href="#" class="menu-link">Our Story</a>
+            <a href="#" class="menu-link">Locations</a>
+        </nav>
+        <div class="header-right">
+            <div class="cart-icon">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 20a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm7 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM5 4h15l-1.5 9h-11L5 4z" />
+                </svg>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="bg-text reveal">PURE</div>
+
+    <main class="container">
+        <!-- Left Content -->
+        <section class="left-content reveal">
+            <h1 class="title">Keep it<br><span class="brand-accent">PURE.</span></h1>
+            <p class="subtitle">Yuzu + Sea Salt + Sparkling Water</p>
+            <div class="pills">
+                <span class="pill">0 Sugar</span>
+                <span class="pill">Natural Extract</span>
+                <span class="pill">Vegan</span>
+            </div>
+        </section>
+
+        <!-- Centerpiece -->
+        <section class="centerpiece reveal">
+            <!-- Background Elements -->
+            <div class="floating-elements">
+                <img src="images/葡萄柚.png" class="bg-fruit back" id="back-fruit">
+                <img src="images/氣泡.png" class="bg-bubble b1">
+                <img src="images/氣泡.png" class="bg-bubble b2">
+                <img src="images/氣泡.png" class="bg-bubble b3">
+            </div>
+
+            <div class="can-container" id="can-wrapper">
+                <img src="images/葡萄柚口味.png" alt="PURE Matte White Soda Can" class="can-image" id="can-img">
+                <div class="can-shadow"></div>
+            </div>
+
+            <!-- Foreground Elements -->
+            <div class="foreground-elements">
+                <img src="images/葡萄柚.png" class="bg-fruit front" id="front-fruit">
+            </div>
+        </section>
+
+        <!-- Right Content -->
+        <section class="right-content reveal">
+            <div class="selection-group">
+                <span class="selection-label">Select Pack Size</span>
+                <div class="selectors">
+                    <div class="selector active">
+                        <span>Single Can</span>
+                        <span>$3.50</span>
+                    </div>
+                    <div class="selector">
+                        <span>6-Pack</span>
+                        <span>$18.00</span>
+                    </div>
+                    <div class="selector">
+                        <span>24-Pack Case</span>
+                        <span>$62.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <a href="#" class="footer-link">Flavor Profile</a>
+                <a href="#" class="footer-link">Sustainability</a>
+                <a href="#" class="footer-link">Nutritional Info</a>
+            </div>
+
+            <button class="buy-btn">Add to Cart — $3.50</button>
+        </section>
+    </main>
+
+
+    <nav class="nav-arrows">
+        <div class="nav-arrow" id="prev-btn">
+            <svg viewBox="0 0 24 24">
+                <path d="M15 18l-6-6 6-6" />
+            </svg>
+        </div>
+        <div class="nav-arrow" id="next-btn">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </div>
+    </nav>
+
+    <script>
+        const flavors = [
+            { id: "葡萄柚口味", name: "Ruby Grapefruit", color: "#ffd6d6", fruit: "葡萄柚.png" },
+            { id: "檸檬口味", name: "Lemon Twist", color: "#fff59d", fruit: "檸檬.png" },
+            { id: "桃子口味", name: "Peach Nectar", color: "#ffccbc", fruit: "桃子.png" },
+            { id: "藍莓口味", name: "Blueberry Sea", color: "#bbdefb", fruit: "藍莓.png" },
+            { id: "無花果口味", name: "Mystic Fig", color: "#d8c1c1", fruit: "無花果.png" },
+            { id: "鳳梨口味", name: "Golden Pineapple", color: "#fff9c4", fruit: "鳳梨.png" }
+        ];
+
+        let currentIndex = 0;
+        const mainCan = document.getElementById('can-img');
+        const canWrapper = document.getElementById('can-wrapper');
+        const backFruit = document.getElementById('back-fruit');
+        const frontFruit = document.getElementById('front-fruit');
+        const subtitle = document.querySelector('.subtitle');
+        const body = document.body;
+
+        // Set initial background color and fruits
+        body.style.setProperty('--bg-glow-color', flavors[0].color);
+        backFruit.src = `images/${flavors[0].fruit}`;
+        frontFruit.src = `images/${flavors[0].fruit}`;
+
+        function updateFlavor(index, direction) {
+            const isNext = direction === 'next';
+            const outClass = isNext ? 'slide-out-left' : 'slide-out-right';
+            const inClass = isNext ? 'slide-in-right' : 'slide-in-left';
+
+            // Animate fruits out
+            backFruit.classList.add('fruit-hidden');
+            frontFruit.classList.add('fruit-hidden');
+
+            canWrapper.className = 'can-container ' + outClass;
+
+            setTimeout(() => {
+                const flavor = flavors[index];
+                mainCan.src = `images/${flavor.id}.png`;
+                backFruit.src = `images/${flavor.fruit}`;
+                frontFruit.src = `images/${flavor.fruit}`;
+                subtitle.innerText = `${flavor.name} + Natural Extract + Sparkling`;
+
+                body.style.setProperty('--bg-glow-color', flavor.color);
+
+                canWrapper.className = 'can-container ' + inClass;
+
+                // Show fruits back
+                backFruit.classList.remove('fruit-hidden');
+                frontFruit.classList.remove('fruit-hidden');
+
+                setTimeout(() => {
+                    canWrapper.className = 'can-container';
+                }, 800);
+            }, 600);
+        }
+
+        document.getElementById('prev-btn').addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + flavors.length) % flavors.length;
+            updateFlavor(currentIndex, 'prev');
+        });
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % flavors.length;
+            updateFlavor(currentIndex, 'next');
+        });
+
+        // Pack Size Selectors
+        const selectors = document.querySelectorAll('.selector');
+        const priceBtn = document.querySelector('.buy-btn');
+        selectors.forEach(selector => {
+            selector.addEventListener('click', () => {
+                selectors.forEach(s => s.classList.remove('active'));
+                selector.classList.add('active');
+                const price = selector.querySelectorAll('span')[1].innerText;
+                priceBtn.innerText = `Add to Cart — ${price}`;
+            });
+        });
+
+        // 1. Initial Reveal & Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+
+            // Fade out preloader
+            setTimeout(() => {
+                preloader.classList.add('fade-out');
+
+                // Start reveal animations after preloader begins to fade
+                setTimeout(() => {
+                    document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
+                }, 500);
+            }, 1000); // Show preloader for at least 1s
+        });
+
+        // 2. Mouse Parallax Effect
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX - window.innerWidth / 2) / 50;
+            const y = (e.clientY - window.innerHeight / 2) / 50;
+
+            // Move background elements with different speeds
+            if (backFruit) backFruit.style.transform = `translate(${x}px, ${y}px) rotate(${x}deg)`;
+            if (frontFruit) frontFruit.style.transform = `translate(${-x * 2}px, ${-y * 2}px) rotate(${45 + x}deg)`;
+
+            document.querySelectorAll('.bg-bubble').forEach((b, i) => {
+                const speed = (i + 1) * 0.5;
+                b.style.marginLeft = `${x * speed}px`;
+                b.style.marginTop = `${y * speed}px`;
+            });
+        });
+
+        // 3. Shopping Cart Logic
+        let cartCount = 0;
+        const cartCountDisplay = document.querySelector('.cart-count');
+        const toast = document.getElementById('toast');
+
+        priceBtn.addEventListener('click', () => {
+            // Update Count
+            cartCount++;
+            cartCountDisplay.innerText = cartCount;
+
+            // Notification
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+
+            // Pop effect for cart icon
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.transform = 'scale(1.3)';
+            setTimeout(() => cartIcon.style.transform = 'scale(1)', 200);
+        });
+
+        priceBtn.addEventListener('mousedown', () => priceBtn.style.transform = 'scale(0.95)');
+        priceBtn.addEventListener('mouseup', () => priceBtn.style.transform = 'translateY(-5px) scale(1)');
+    </script>
+    <!-- Shopping Notification -->
+    <div id="toast" class="toast">Item added to cart!</div>
+</body>
+
+</html>
